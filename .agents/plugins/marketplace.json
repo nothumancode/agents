@@ -1,0 +1,20 @@
+{
+  "name": "nothumancode",
+  "interface": {
+    "displayName": "nothumancode"
+  },
+  "plugins": [
+    {
+      "name": "lean-code",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lean-code"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

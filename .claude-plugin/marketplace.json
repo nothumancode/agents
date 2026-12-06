@@ -1,0 +1,15 @@
+{
+  "name": "nothumancode",
+  "owner": {
+    "name": "Tomas"
+  },
+  "description": "Agent plugins from nothumancode/agents.",
+  "plugins": [
+    {
+      "name": "lean-code",
+      "source": "./plugins/lean-code",
+      "description": "Engineering skills for coding agents: write the concrete case first, avoid needless work, measure before claiming speed, and keep code and dependencies small. 17 standalone skills for design, review, performance and native C/C++ work.",
+      "version": "1.0.0"
+    }
+  ]
+}

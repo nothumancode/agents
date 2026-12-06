@@ -1,0 +1,24 @@
+{
+  "name": "lean-code",
+  "displayName": "Lean Code",
+  "version": "1.0.0",
+  "description": "Engineering skills for coding agents: write the concrete case first, avoid needless work, measure before claiming speed, and keep code and dependencies small. 17 standalone skills for design, review, performance and native C/C++ work.",
+  "author": {
+    "name": "Tomas"
+  },
+  "keywords": [
+    "code-quality",
+    "performance",
+    "simplicity",
+    "code-review",
+    "refactoring",
+    "benchmarking",
+    "c",
+    "cpp",
+    "rust",
+    "python",
+    "typescript",
+    "go",
+    "swift"
+  ]
+}

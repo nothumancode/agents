@@ -1,0 +1,44 @@
+{
+  "name": "lean-code",
+  "version": "1.0.0",
+  "description": "Engineering skills for coding agents: write the concrete case first, avoid needless work, measure before claiming speed, and keep code and dependencies small. 17 standalone skills for design, review, performance and native C/C++ work.",
+  "author": {
+    "name": "Tomas"
+  },
+  "keywords": [
+    "code-quality",
+    "performance",
+    "simplicity",
+    "code-review",
+    "refactoring",
+    "benchmarking",
+    "c",
+    "cpp",
+    "rust",
+    "python",
+    "typescript",
+    "go",
+    "swift"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Lean Code",
+    "shortDescription": "Simple, measured, fast code: 17 skills for design, review and performance",
+    "longDescription": "Lean Code gives a coding agent 17 standalone skills drawn from the practices of Casey Muratori, with the points where Jonathan Blow and George Hotz agree or differ. Ten skills apply in any language (C, C++, Rust, Python, TypeScript, Go, Swift): concrete-first design, non-pessimised code, data-first variants, memory by lifetime, dependency and size budgets, performance measurement, performance-claim review, API design, simplicity-focused code review and regression safety. Seven cover native code: arena allocators, unity-build project setup, platform layer with hot reload, x86-64 optimisation, a time-stamp-counter profiler, reading compiler output and immediate-mode UI. Each skill states its evidence and when not to apply it.",
+    "developerName": "Tomas",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this diff for needless complexity.",
+      "Find out why this loop is slow, then make it faster and show the numbers.",
+      "Design this module starting from the calling code."
+    ],
+    "brandColor": "#14532D",
+    "composerIcon": "./assets/lean-code-icon.svg",
+    "logo": "./assets/lean-code-logo.png"
+  }
+}
