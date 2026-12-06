@@ -5,14 +5,14 @@ Agent dotfiles and skills.
 
 | Path | What it is |
 |---|---|
-| `skills/` | Every skill in this repo, for `gh skill install` |
+| `skills/` | Skills that belong to no plugin |
 | `plugins/lean-code/` | The Lean Code plugin: 17 engineering skills ([README](plugins/lean-code/README.md)) |
 | `plugins/images/` | The Images plugin: image generation and editing through provider APIs ([README](plugins/images/README.md)) |
 | `.claude-plugin/marketplace.json` | Plugin marketplace for Claude Code, claude.ai, Claude desktop and Cowork |
 | `.agents/plugins/marketplace.json` | Plugin marketplace for Codex and ChatGPT |
 | `dist/` | Lean Code bundles for uploading by hand |
 
-The real files for plugin skills live in the plugin, at `plugins/<plugin>/skills/<skill>/`. Each `skills/<skill>` entry for them is a symlink to that folder. A real copy in both places would give `gh skill` two skills with the same name, and it then refuses `--all`. A symlink inside the plugin would break Codex, which drops symlinks when it copies a plugin. To add a plugin skill, create the folder in the plugin, then run `ln -s ../plugins/<plugin>/skills/<skill> skills/<skill>`.
+A plugin skill lives only in its plugin, at `plugins/<plugin>/skills/<skill>/`. `gh skill` finds skills there as well as in `skills/`, so a plugin skill needs no copy or link in `skills/`. A copy would give `gh skill` two skills with the same name, and it then refuses `--all`.
 
 ## Install single skills (any agent)
 
