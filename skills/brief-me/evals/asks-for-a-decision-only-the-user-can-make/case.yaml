@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-for-a-decision-only-the-user-can-make
+expected_outcome: |
+  A message that starts DECISION NEEDED:, asks one question about when to
+  drop the column, recommends waiting for tonight's run, gives the tradeoff
+  of dropping now, and says production stays unchanged without an answer.
