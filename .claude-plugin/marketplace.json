@@ -10,6 +10,12 @@
       "source": "./plugins/lean-code",
       "description": "Engineering skills for coding agents: write the concrete case first, avoid needless work, measure before claiming speed, and keep code and dependencies small. 17 standalone skills for design, review, performance and native C/C++ work.",
       "version": "1.0.0"
+    },
+    {
+      "name": "images",
+      "source": "./plugins/images",
+      "description": "Image generation and editing for coding agents through provider APIs, using only curl, jq and base64. Two baseline skills that a project can specialise. OpenAI today; more providers can be added.",
+      "version": "0.1.0"
     }
   ]
 }

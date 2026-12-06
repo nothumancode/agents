@@ -1,0 +1,34 @@
+{
+  "name": "images",
+  "version": "0.1.0",
+  "description": "Image generation and editing for coding agents through provider APIs, using only curl, jq and base64. Two baseline skills that a project can specialise. OpenAI today; more providers can be added.",
+  "author": {
+    "name": "Tomas"
+  },
+  "keywords": [
+    "images",
+    "image-generation",
+    "image-editing",
+    "openai",
+    "gpt-image",
+    "curl"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Images",
+    "shortDescription": "Generate and edit images through provider APIs with curl",
+    "longDescription": "Images gives a coding agent two baseline skills: image-generation makes new images from a text prompt, and image-editing changes existing images or combines reference images. Each skill has a provider reference and a curl script that saves the result to a file. OpenAI is the first provider and needs OPENAI_API_KEY. The skills only make the agent aware of the capability; a project can add its own defaults for model, size, style and output folder.",
+    "developerName": "Tomas",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Generate a 1536x1024 hero illustration for the landing page.",
+      "Remove the background from this product photo.",
+      "Make a set of app icons in the same style as this one."
+    ]
+  }
+}
