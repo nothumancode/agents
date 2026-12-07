@@ -1,6 +1,7 @@
 {
   "name": "images",
-  "version": "0.1.0",
+  "displayName": "Images",
+  "version": "0.1.1",
   "description": "Image generation and editing for coding agents through provider APIs, using only curl, jq and base64. Two baseline skills that a project can specialise. OpenAI today; more providers can be added.",
   "author": {
     "name": "Tomas"

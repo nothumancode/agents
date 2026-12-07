@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "images",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Image generation and editing for coding agents through provider APIs, using only curl, jq and base64. Two baseline skills that a project can specialise. OpenAI today; more providers can be added.",
   "author": {
     "name": "Tomas"
