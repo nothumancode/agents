@@ -1,0 +1,14 @@
+{
+  "name": "human-readable-writing",
+  "displayName": "Human-Readable Writing",
+  "version": "0.1.0",
+  "description": "Write and revise reports, documentation, and other prose so readers can follow it without losing the original meaning. Includes a Python linter that flags wording to review.",
+  "author": {
+    "name": "Tomas"
+  },
+  "keywords": [
+    "writing",
+    "editing",
+    "readability"
+  ]
+}

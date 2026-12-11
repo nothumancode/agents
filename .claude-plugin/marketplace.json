@@ -17,6 +17,13 @@
       "source": "./plugins/images",
       "description": "Image generation and editing for coding agents through provider APIs, using only curl, jq and base64. Two baseline skills that a project can specialise. OpenAI today; more providers can be added.",
       "version": "0.1.1"
+    },
+    {
+      "name": "human-readable-writing",
+      "displayName": "Human-Readable Writing",
+      "source": "./plugins/human-readable-writing",
+      "description": "Write and revise reports, documentation, and other prose so readers can follow it without losing the original meaning. Includes a Python linter that flags wording to review.",
+      "version": "0.1.0"
     }
   ]
 }

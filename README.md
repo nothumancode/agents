@@ -8,6 +8,7 @@ Agent dotfiles and skills.
 | `skills/` | Skills that belong to no plugin |
 | `plugins/lean-code/` | The Lean Code plugin: 17 engineering skills ([README](plugins/lean-code/README.md)) |
 | `plugins/images/` | The Images plugin: image generation and editing through provider APIs ([README](plugins/images/README.md)) |
+| `plugins/human-readable-writing/` | The Human-Readable Writing plugin: write and revise prose for a specific reader ([README](plugins/human-readable-writing/README.md)) |
 | `.claude-plugin/marketplace.json` | Plugin marketplace for Claude Code, claude.ai, Claude desktop and Cowork |
 | `.agents/plugins/marketplace.json` | Plugin marketplace for Codex and ChatGPT |
 | `dist/` | Lean Code bundles for uploading by hand |
@@ -25,7 +26,7 @@ gh skill install nothumancode/agents --all                   # every skill
 
 ## Install a plugin
 
-The plugins are `lean-code` and `images`. The examples use `lean-code`.
+The plugins are `lean-code`, `images`, and `human-readable-writing`. The examples use `lean-code`.
 
 ### Claude
 

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "human-readable-writing",
+  "version": "0.1.0",
+  "description": "Write and revise reports, documentation, and other prose so readers can follow it without losing the original meaning. Includes a Python linter that flags wording to review.",
+  "author": {
+    "name": "Tomas"
+  },
+  "keywords": [
+    "writing",
+    "editing",
+    "readability"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Human-Readable Writing",
+        "shortDescription": "Make prose easier to read without changing its meaning",
+        "developerName": "Tomas",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Rewrite this session summary for a teammate who did not see the work."
+        ]
+      }
+    }
+  }
+}
