@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set +x
+set -euo pipefail
+
+# macOS Bash 3.2 treats empty arrays as unset under nounset. Use "$@" instead.
+action=${1-}
+case "$action" in
+  lamps|lamp|remember)
+    exec python3 "$(dirname "$0")/lamps.py" "$@"
+    ;;
+esac
+
+case "$action:$#" in
+  devices:1)
+    path=user/devices
+    set --
+    ;;
+  state:3|scenes:3|diy-scenes:3|control:4)
+    path="device/$1"
+    body=$(jq -cn --arg sku "$2" --arg device "$3" --arg action "$1" \
+      --argjson cap "${4-null}" --arg nonce "$$-$RANDOM" '
+      {requestId:"\(now)-\($nonce)", payload:{$sku,$device}}
+      | if $action == "control" then
+          if ($cap | type == "object" and has("type") and has("instance") and has("value"))
+          then .payload.capability = $cap
+          else error("Expected one capability with type, instance and value") end
+        else . end')
+    set -- --data-binary "$body"
+    ;;
+  *)
+    printf '%s\n' 'Usage: govee devices | lamps | lamp [--id ID | --name NAME | --room ROOM]' \
+      '       govee remember ID [--room ROOM] [--preset NAME SETTINGS_JSON]' \
+      '       govee {state|scenes|diy-scenes} SKU DEVICE | control SKU DEVICE CAPABILITY_JSON' >&2
+    exit 2
+    ;;
+esac
+
+if [[ ${GOVEE_API_KEY-} != *[![:space:]]* ]]; then
+  echo 'Set GOVEE_API_KEY in the environment before calling Govee.' >&2
+  exit 2
+fi
+
+curl -q --silent --show-error --fail-with-body --max-time 20 \
+  --variable %GOVEE_API_KEY --expand-header 'Govee-API-Key: {{GOVEE_API_KEY}}' \
+  --header 'Content-Type: application/json' "$@" \
+  "https://openapi.api.govee.com/router/api/v1/$path" |
+  jq -e 'if .code != null and .code != 200 then
+           error("Govee error \(.code): \(.msg // .message // "unknown")")
+         elif .capability.state.status != null and .capability.state.status != "success" then
+           error("Govee control status: \(.capability.state.status)")
+         else . end'
