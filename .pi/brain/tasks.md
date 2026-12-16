@@ -8,3 +8,4 @@ Plan (user msg 2): govee -> MCP server govee.nothuman.work/mcp (tools + govee sk
 - [ ] Access: service token `mcp-portal`, policy for upstream self-hosted app on govee.nothuman.work; register MCP server (bearer custom headers); Access app type mcp policy; portal policy `portal:users`; add server to portal
 - [ ] E2E verify
 - [ ] ASK user: general skills need an upstream (portal cannot host skills). Recommend internal-only upstream reachable only via portal.
+- [x] (2026-12-16) mcp/govee/package.json + package-lock.json (deps: @modelcontextprotocol/server 2.5.0, zod 4.6.7; dev: @cloudflare/vite-plugin 2.1.1, cf 1.0.0-beta.32, typescript 5.9.3, vite 8.4.4). flake.nix: packages.govee-mcp-node-modules via pkgs.importNpmLock.buildNodeModules, devShell adds nodejs + shellHook symlink mcp/govee/node_modules. nix build OK -> /nix/store/91zdkbfw...-govee-mcp-node-modules-0.0.0
