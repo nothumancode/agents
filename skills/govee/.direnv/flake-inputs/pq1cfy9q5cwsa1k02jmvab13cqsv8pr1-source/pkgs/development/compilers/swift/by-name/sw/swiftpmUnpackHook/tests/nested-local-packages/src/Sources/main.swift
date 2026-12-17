@@ -1,3 +1,0 @@
-import Outer
-
-print(outerVersion())

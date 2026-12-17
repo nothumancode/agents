@@ -1,0 +1,123 @@
+{
+  "openapi":"3.1.0",
+  "info":{"title":"Govee Developer Platform","version":"1.0","description":"Unofficial reference, 2026-12-16. See guide.md for setup. Check HTTP status and any JSON code (200 means success)."},
+  "externalDocs":{"url":"https://developer.govee.com/llms.txt"},
+  "servers":[{"url":"https://openapi.api.govee.com"}],
+  "security":[{"GoveeApiKey":[]}],
+  "paths":{
+    "/router/api/v1/user/devices":{"get":{
+      "operationId":"getDevices","summary":"Discover devices, controls and static scenes",
+      "description":"30/min per account, burst 30. Keep sku and device paired. Capabilities vary by device.",
+      "externalDocs":{"url":"https://developer.govee.com/reference/get-you-devices"},
+      "responses":{
+        "200":{"description":"Account inventory","content":{"application/json":{"schema":{"type":"object","required":["code","data"],"properties":{"code":{"type":"integer"},"message":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/Device"}}}}}}},
+        "401":{"$ref":"#/components/responses/Unauthorized"},
+        "429":{"$ref":"#/components/responses/RateLimited"}
+      }
+    }},
+    "/router/api/v1/device/state":{"post":{
+      "operationId":"getDeviceState","summary":"Read device state and sensor values",
+      "description":"30/min per device, burst 30. If online is false, values are historical. An empty string means the instance cannot be queried. MQTT events are unavailable through this MCP server.",
+      "externalDocs":{"url":"https://developer.govee.com/reference/get-devices-status"},
+      "requestBody":{"$ref":"#/components/requestBodies/DeviceQuery"},
+      "responses":{
+        "200":{"description":"Read payload.capabilities[].state.value by type and instance.","content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Result"},{"type":"object","required":["code","payload"],"properties":{"payload":{"$ref":"#/components/schemas/DeviceState"}}}]}}}},
+        "401":{"$ref":"#/components/responses/Unauthorized"},
+        "429":{"$ref":"#/components/responses/RateLimited"}
+      }
+    }},
+    "/router/api/v1/device/scenes":{"post":{
+      "operationId":"getLightScenes","summary":"List dynamic light scenes",
+      "description":"30/min per device, burst 30. Send the full lightScene option value, including both paramId and id, to controlDevice.",
+      "externalDocs":{"url":"https://developer.govee.com/reference/get-light-scene"},
+      "requestBody":{"$ref":"#/components/requestBodies/DeviceQuery"},
+      "responses":{"200":{"$ref":"#/components/responses/Scenes"},"401":{"$ref":"#/components/responses/Unauthorized"},"429":{"$ref":"#/components/responses/RateLimited"}}
+    }},
+    "/router/api/v1/device/diy-scenes":{"post":{
+      "operationId":"getDiyScenes","summary":"List the device's DIY scenes",
+      "description":"Use the returned diyScene type and numeric option value. No separate DIY quota is documented.",
+      "externalDocs":{"url":"https://developer.govee.com/reference/get-light-scene"},
+      "requestBody":{"$ref":"#/components/requestBodies/DeviceQuery"},
+      "responses":{"200":{"$ref":"#/components/responses/Scenes"},"401":{"$ref":"#/components/responses/Unauthorized"},"429":{"$ref":"#/components/responses/RateLimited"}}
+    }},
+    "/router/api/v1/device/control":{"post":{
+      "operationId":"controlDevice","summary":"Set one capability on one device",
+      "description":"12/s per account (burst 80) and 2/s per device (burst 6). Copy the exact type and instance from discovery or scene lookup. Build value from that device's parameters.",
+      "externalDocs":{"url":"https://developer.govee.com/reference/control-you-devices"},
+      "requestBody":{"required":true,"content":{"application/json":{
+        "schema":{"type":"object","required":["requestId","payload"],"properties":{"requestId":{"$ref":"#/components/schemas/RequestId"},"payload":{"type":"object","required":["sku","device","capability"],"properties":{"sku":{"type":"string","minLength":1},"device":{"type":"string","minLength":1},"capability":{"$ref":"#/components/schemas/Command"}}}}},
+        "example":{"requestId":"example-2","payload":{"sku":"H605C","device":"00:00:00:00:00:00:00:01","capability":{"type":"devices.capabilities.range","instance":"brightness","value":50}}}
+      }}},
+      "responses":{
+        "200":{"description":"Check the echoed capability and its state.status when present. Verify readable settings via getDeviceState.","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ControlResult"}}}},
+        "400":{"description":"Check required fields, types, format, length, ranges and duplicates."},
+        "401":{"$ref":"#/components/responses/Unauthorized"},
+        "404":{"description":"Device or instance missing. Refresh discovery."},
+        "429":{"$ref":"#/components/responses/RateLimited"}
+      }
+    }}
+  },
+  "components":{
+    "securitySchemes":{"GoveeApiKey":{"type":"apiKey","in":"header","name":"Govee-API-Key","description":"Use the key issued by Govee Home. See https://developer.govee.com/reference/apply-you-govee-api-key"}},
+    "requestBodies":{
+      "DeviceQuery":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["requestId","payload"],"properties":{"requestId":{"$ref":"#/components/schemas/RequestId"},"payload":{"$ref":"#/components/schemas/DeviceId"}}},"example":{"requestId":"example-1","payload":{"sku":"H605C","device":"00:00:00:00:00:00:00:01"}}}}}
+    },
+    "responses":{
+      "Unauthorized":{"description":"Check the Govee-API-Key header and whether the key has been replaced."},
+      "RateLimited":{"description":"Request limit reached. Back off before retrying."},
+      "Scenes":{"description":"Select by name in payload.capabilities[].parameters.options and preserve the exact value.","content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Result"},{"type":"object","required":["code","payload"],"properties":{"payload":{"$ref":"#/components/schemas/SceneList"}}}]}}}}
+    },
+    "schemas":{
+      "RequestId":{"type":"string","minLength":1,"description":"Unique per request, e.g. a new UUID."},
+      "DeviceId":{"type":"object","required":["sku","device"],"properties":{"sku":{"type":"string","minLength":1,"description":"Product model."},"device":{"type":"string","minLength":1,"description":"Exact device ID from getDevices."}}},
+      "Result":{"type":"object","properties":{"requestId":{"type":"string"},"code":{"type":"integer"},"msg":{"type":"string"},"message":{"type":"string"}}},
+      "ControlResult":{"allOf":[{"$ref":"#/components/schemas/Result"},{"type":"object","properties":{
+        "capability":{"allOf":[{"$ref":"#/components/schemas/Command"},{"type":"object","properties":{"state":{"type":"object","properties":{"status":{"type":"string","examples":["success"]}}}}}]}
+      }}]},
+      "Device":{"allOf":[{"$ref":"#/components/schemas/DeviceId"},{"type":"object","required":["capabilities"],"properties":{"deviceName":{"type":"string"},"type":{"type":"string","examples":["devices.types.light"]},"capabilities":{"type":"array","items":{"$ref":"#/components/schemas/Capability"}}}}]},
+      "Capability":{"type":"object","required":["type","instance"],"properties":{"type":{"type":"string"},"instance":{"type":"string"},"parameters":{"$ref":"#/components/schemas/Parameters"},"alarmType":{"type":"integer"},"eventState":{"type":"object","properties":{"options":{"$ref":"#/components/schemas/Options"}}}}},
+      "Parameters":{"type":"object","properties":{
+        "dataType":{"type":"string","examples":["ENUM","INTEGER","STRUCT","Array"]},"unit":{"type":"string"},
+        "options":{"$ref":"#/components/schemas/Options"},"range":{"$ref":"#/components/schemas/Range"},
+        "fields":{"type":"array","items":{"$ref":"#/components/schemas/Parameters"}},
+        "fieldName":{"type":"string"},"required":{"type":"boolean"},"defaultValue":{},
+        "elementType":{"type":"string"},"elementRange":{"$ref":"#/components/schemas/Range"},"size":{"$ref":"#/components/schemas/Range"}
+      }},
+      "Range":{"type":"object","properties":{"min":{"type":"number"},"max":{"type":"number"},"precision":{"type":"number"}}},
+      "Options":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"description":"Copy this JSON value verbatim. It can be a number, string or scene object."},"message":{"type":"string"},"defaultValue":{},"options":{"$ref":"#/components/schemas/Options"}}}},
+      "DeviceState":{"allOf":[{"$ref":"#/components/schemas/DeviceId"},{"type":"object","required":["capabilities"],"properties":{
+        "deviceName":{"type":"string"},"capabilities":{"type":"array","items":{"type":"object","required":["type","instance","state"],"properties":{
+          "type":{"type":"string","examples":["devices.capabilities.online","devices.capabilities.property"]},"instance":{"type":"string","examples":["online","sensorHumidity","sensorTemperature","carbonDioxideConcentration"]},
+          "state":{"type":"object","required":["value"],"properties":{"value":{"examples":[true,0,61.2,"",{"workMode":3,"modeValue":9}]}}}
+        }}}
+      }}]},
+      "Switch":{"type":"integer","enum":[0,1],"description":"0 off, 1 on."},
+      "RGB":{"type":"integer","minimum":0,"maximum":16777215,"description":"R * 65536 + G * 256 + B, each channel 0..255."},
+      "Segments":{"type":"array","minItems":1,"items":{"type":"integer","minimum":0},"description":"Use segment options or elementRange and size for this device."},
+      "SceneList":{"allOf":[{"$ref":"#/components/schemas/DeviceId"},{"type":"object","required":["capabilities"],"properties":{
+        "deviceName":{"type":"string"},"capabilities":{"type":"array","items":{"type":"object","required":["type","instance"],"properties":{
+          "type":{"type":"string"},"instance":{"enum":["lightScene","diyScene"]},
+          "parameters":{"type":"object","description":"May be absent for an empty DIY list.","required":["options"],"properties":{"dataType":{"const":"ENUM"},"options":{"type":"array","items":{
+            "type":"object","required":["name","value"],"properties":{"name":{"type":"string"},"value":{"$ref":"#/components/schemas/SceneValue"}}
+          }}}}
+        }}}
+      }}]},
+      "SceneValue":{"oneOf":[{"type":"integer"},{"type":"object","required":["paramId","id"],"properties":{"paramId":{"type":"integer"},"id":{"type":"integer"}}}]},
+      "Command":{"type":"object","required":["type","instance","value"],"properties":{"type":{"type":"string"},"instance":{"type":"string","minLength":1},"value":{}},"oneOf":[
+        {"properties":{"type":{"const":"devices.capabilities.on_off"},"instance":{"const":"powerSwitch"},"value":{"$ref":"#/components/schemas/Switch"}}},
+        {"properties":{"type":{"const":"devices.capabilities.toggle"},"instance":{"examples":["gradientToggle","oscillationToggle","nightlightToggle","socketToggle1"]},"value":{"$ref":"#/components/schemas/Switch"}}},
+        {"properties":{"type":{"const":"devices.capabilities.range"},"instance":{"examples":["brightness","humidity","volume","temperature"]},"value":{"type":"integer","description":"Use the device's range, precision and unit, e.g. 1..100 for brightness."}}},
+        {"properties":{"type":{"const":"devices.capabilities.mode"},"instance":{"examples":["nightlightScene","presetScene","hdmiSource","fanSpeed","gearMode"]},"value":{"type":["integer","string"]}}},
+        {"properties":{"type":{"const":"devices.capabilities.color_setting"},"instance":{"const":"colorRgb"},"value":{"$ref":"#/components/schemas/RGB"}}},
+        {"properties":{"type":{"const":"devices.capabilities.color_setting"},"instance":{"const":"colorTemperatureK"},"value":{"type":"integer","minimum":1,"description":"Kelvin in the discovered range."}}},
+        {"properties":{"type":{"const":"devices.capabilities.segment_color_setting"},"instance":{"const":"segmentedColorRgb"},"value":{"type":"object","required":["segment","rgb"],"properties":{"segment":{"$ref":"#/components/schemas/Segments"},"rgb":{"$ref":"#/components/schemas/RGB"}}}}},
+        {"properties":{"type":{"const":"devices.capabilities.segment_color_setting"},"instance":{"const":"segmentedBrightness"},"value":{"type":"object","required":["segment","brightness"],"properties":{"segment":{"$ref":"#/components/schemas/Segments"},"brightness":{"type":"integer","minimum":0,"maximum":100}}}}},
+        {"properties":{"type":{"const":"devices.capabilities.music_setting"},"instance":{"const":"musicMode"},"value":{"type":"object","required":["musicMode","sensitivity","rgb"],"properties":{"musicMode":{"type":"integer"},"sensitivity":{"type":"integer","minimum":0,"maximum":100},"autoColor":{"$ref":"#/components/schemas/Switch"},"rgb":{"$ref":"#/components/schemas/RGB"}}}}},
+        {"properties":{"type":{"const":"devices.capabilities.dynamic_scene"},"instance":{"enum":["lightScene","diyScene","snapshot"]},"value":{"$ref":"#/components/schemas/SceneValue"}}},
+        {"properties":{"type":{"enum":["devices.capabilities.diy_color_setting","devices.capabilities.dynamic_setting"]},"instance":{"const":"diyScene"},"value":{"type":"integer"}}},
+        {"properties":{"type":{"const":"devices.capabilities.work_mode"},"instance":{"const":"workMode"},"value":{"type":"object","required":["workMode"],"properties":{"workMode":{"type":"integer"},"modeValue":{"type":"integer","description":"Match the selected mode by name in the modeValue field. Include when required."}}}}},
+        {"properties":{"type":{"enum":["devices.capabilities.temperature_setting","devices.capabilities.temperature_range"]},"instance":{"enum":["targetTemperature","sliderTemperature"]},"value":{"type":"object","required":["temperature"],"properties":{"temperature":{"type":"integer"},"unit":{"enum":["Celsius","Fahrenheit"]},"autoStop":{"type":"integer","enum":[0,1],"description":"0 maintain, 1 stop at target."}}}}}
+      ]}
+    }
+  }
+}

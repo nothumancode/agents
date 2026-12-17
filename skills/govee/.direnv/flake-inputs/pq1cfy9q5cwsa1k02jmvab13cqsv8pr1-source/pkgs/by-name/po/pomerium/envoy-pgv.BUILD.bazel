@@ -1,5 +1,0 @@
-alias(
-    name = "protoc-gen-validate",
-    actual = "@//bazel/nix:protoc-gen-validate",
-    visibility = ["//visibility:public"],
-)

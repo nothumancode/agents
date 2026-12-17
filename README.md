@@ -6,6 +6,7 @@ Agent dotfiles and skills.
 | Path | What it is |
 |---|---|
 | `skills/` | Skills that belong to no plugin |
+| [`mcp/govee/`](mcp/govee/) | Cloudflare Worker serving Govee tools and the Govee skill through the MCP portal |
 | `plugins/lean-code/` | The Lean Code plugin: 17 engineering skills ([README](plugins/lean-code/README.md)) |
 | `plugins/images/` | The Images plugin: image generation and editing through provider APIs ([README](plugins/images/README.md)) |
 | `plugins/human-readable-writing/` | The Human-Readable Writing plugin: write and revise prose for a specific reader ([README](plugins/human-readable-writing/README.md)) |
@@ -14,6 +15,10 @@ Agent dotfiles and skills.
 | `dist/` | Lean Code bundles for uploading by hand |
 
 A plugin skill lives only in its plugin, at `plugins/<plugin>/skills/<skill>/`. `gh skill` finds skills there as well as in `skills/`, so a plugin skill needs no copy or link in `skills/`. A copy would give `gh skill` two skills with the same name, and it then refuses `--all`.
+
+## Connect to the MCP portal
+
+Use `https://portal.nothuman.work/mcp` as the remote MCP endpoint. Sign in through Cloudflare Access. The Govee skill comes from the server, not the local `skills/` directory. To discover it, use a client that supports the [MCP Skills extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills).
 
 ## Install single skills (any agent)
 

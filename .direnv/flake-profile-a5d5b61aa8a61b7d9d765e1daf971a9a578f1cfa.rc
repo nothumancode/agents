@@ -19,7 +19,7 @@ MACOSX_DEPLOYMENT_TARGET='14.0'
 export MACOSX_DEPLOYMENT_TARGET
 NIX_BUILD_CORES='8'
 export NIX_BUILD_CORES
-NIX_CFLAGS_COMPILE=' -frandom-seed=czajbd8dsa'
+NIX_CFLAGS_COMPILE=' -frandom-seed=phlxdp03lq'
 export NIX_CFLAGS_COMPILE
 NIX_DONT_SET_RPATH='1'
 export NIX_DONT_SET_RPATH
@@ -161,7 +161,7 @@ declare -a propagatedTargetDepFiles=('propagated-target-target-deps' )
 shell='/nix/store/qw8q0vrdpqj277k12qpv3miiwlz938an-bash-5.3p20/bin/bash'
 export shell
 shellHook='root=$(git rev-parse --show-toplevel)
-ln -sfn /nix/store/91zdkbfwgr4h9xi6biyrj7sf6hr2xi05-govee-mcp-node-modules-0.0.0/node_modules "$root/mcp/govee/node_modules"
+ln -sfn /nix/store/14wxis78bm80vsqzmbksb1128asxylik-govee-mcp-node-modules-0.0.0/node_modules "$root/mcp/govee/node_modules"
 '
 export shellHook
 stdenv='/nix/store/76l4b7wf7hlniavf501a6dlj3gv1lkph-stdenv-darwin-no-cc'
